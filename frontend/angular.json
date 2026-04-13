@@ -43,6 +43,22 @@
           },
           "defaultConfiguration": "production"
         },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "tsconfig.spec.json",
+            "coverage": false,
+            "coverageReporters": ["text", "html", "lcov"],
+            "coverageInclude": ["src/**/*.ts"],
+            "coverageExclude": ["src/main.ts", "src/**/*.spec.ts"],
+            "coverageThresholds": {
+              "statements": 80,
+              "branches": 80,
+              "functions": 80,
+              "lines": 80
+            }
+          }
+        },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {

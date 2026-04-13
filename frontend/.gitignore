@@ -4,6 +4,11 @@ node_modules/
 # Build output
 dist/
 .angular/
+out-tsc/
+
+# Coverage
+coverage/
+.nyc_output/
 
 # IDE
 .vscode/

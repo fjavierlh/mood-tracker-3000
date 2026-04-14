@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Body } from '@nestjs/common';
+import { Controller, Post, Get, Body, UsePipes, ValidationPipe } from '@nestjs/common';
 import { MoodsService } from './moods.service';
 import { CreateMoodDto } from './dto/create-mood.dto';
 import { AddMoodResponse } from './dto/add-mood-response.dto';
@@ -9,6 +9,7 @@ export class MoodsController {
   constructor(private readonly moodsService: MoodsService) {}
 
   @Post('add')
+  @UsePipes(new ValidationPipe({ errorHttpStatusCode: 422 }))
   addMood(@Body() data: CreateMoodDto): AddMoodResponse {
     return this.moodsService.addMood(data);
   }

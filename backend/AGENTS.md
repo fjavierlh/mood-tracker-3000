@@ -59,7 +59,7 @@ Al implementar nuevas funcionalidades en el backend, documenta los cambios en `d
 
 - **Sin tests:** no hay archivos `.spec.ts` ni dependencias de testing instaladas
 - **Sin linting:** no hay ESLint ni Prettier configurados
-- **Sin validación de DTOs:** `class-validator` no está instalado; los campos del body no se validan
+- **Validación de DTOs:** `class-validator` + `class-transformer` instaladas; usar `ValidationPipe` de NestJS a nivel de endpoint
 - **CORS:** habilitado para todos los orígenes, métodos y cabeceras
 - **Datos volátiles:** todo se pierde al reiniciar el servidor
 - El servicio tiene comentarios que referencian la lógica de un backend Python original
